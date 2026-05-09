@@ -39,14 +39,14 @@ public class DuenoService {
     }
 
     public Dueno buscarPorId(int id) {
-        return duenoDao.buscarPorId(id);
+        return duenoDao.buscarPorId((long) id);
     }
 
     public boolean actualizar(int id, Dueno dueno) {
         if (id <= 0) {
             return false;
         }
-        dueno.setId(id);
+        dueno.setId((long) id);
         return duenoDao.actualizar(dueno);
     }
 

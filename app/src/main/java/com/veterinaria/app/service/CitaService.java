@@ -76,7 +76,7 @@ public class CitaService {
             return false;
         }
 
-        cita.setId(id);
+        cita.setId((long) id);
         return citaDao.actualizar(cita);
     }
 

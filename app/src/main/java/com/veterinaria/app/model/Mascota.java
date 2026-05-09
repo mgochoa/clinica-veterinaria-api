@@ -8,6 +8,7 @@ public class Mascota {
     private String nombre;
     private String especie;
     private String raza;
+    private Integer edad;
     private LocalDate fechaNacimiento;
     private Sexo sexo;
     private String color;
@@ -71,6 +72,14 @@ public class Mascota {
         this.raza = raza;
     }
 
+    public Integer getEdad() {
+        return edad == null ? 0 : edad;
+    }
+
+    public void setEdad(Integer edad) {
+        this.edad = edad;
+    }
+
     public LocalDate getFechaNacimiento() {
         return fechaNacimiento;
     }
@@ -109,6 +118,14 @@ public class Mascota {
 
     public void setDueñoId(Long dueñoId) {
         this.dueñoId = dueñoId;
+    }
+
+    public Long getIdDueno() {
+        return dueñoId;
+    }
+
+    public void setIdDueno(Long idDueno) {
+        this.dueñoId = idDueno;
     }
 
     public LocalDate getFechaRegistro() {

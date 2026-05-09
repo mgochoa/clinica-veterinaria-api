@@ -43,6 +43,14 @@ public class Dueno {
         this.nombreCompleto = nombreCompleto;
     }
 
+    public String getNombre() {
+        return nombreCompleto;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombreCompleto = nombre;
+    }
+
     public String getDocumentoIdentidad() {
         return documentoIdentidad;
     }

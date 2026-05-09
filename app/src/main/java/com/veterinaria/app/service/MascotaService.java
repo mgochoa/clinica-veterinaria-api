@@ -52,7 +52,7 @@ public class MascotaService {
         if (id <= 0) {
             return null;
         }
-        return mascotaDao.buscarPorId(id);
+        return mascotaDao.buscarPorId((long) id);
     }
 
     public List<Mascota> buscarPorDueno(int idDueno) {
@@ -83,7 +83,7 @@ public class MascotaService {
             return false;
         }
 
-        mascota.setId(id);
+        mascota.setId((long) id);
         return mascotaDao.actualizar(mascota);
     }
 

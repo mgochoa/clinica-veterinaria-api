@@ -11,7 +11,7 @@ public class Cita {
     private String notas;
     private Long mascotaId;  // ID de la mascota en lugar de relación JPA
     private LocalDateTime fechaCreacion;
-
+    
     // Enumeración para el estado de la cita
     public enum Estado {
         PROGRAMADA, EN_PROCESO, COMPLETADA, CANCELADA
@@ -84,6 +84,20 @@ public class Cita {
         this.mascotaId = mascotaId;
     }
 
+    public Long getIdMascota() {
+        return mascotaId;
+    }
+
+    public void setIdMascota(Long idMascota) {
+        this.mascotaId = idMascota;
+    }
+
+    public void setEstado(String estado) {
+        if (estado == null || estado.isEmpty()) {
+            return;
+        }
+        this.estado = Estado.valueOf(estado.toUpperCase());
+    }
 
     public LocalDateTime getFechaCreacion() {
         return fechaCreacion;
