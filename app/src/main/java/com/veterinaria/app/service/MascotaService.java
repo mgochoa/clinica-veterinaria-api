@@ -1,8 +1,8 @@
 package com.veterinaria.app.service;
 
 
-import com.veterinaria.app.dao.DuenoDao;
-import com.veterinaria.app.dao.MascotaDao;
+import com.veterinaria.app.dao.DuenoRepository;
+import com.veterinaria.app.dao.MascotaRepository;
 import com.veterinaria.app.model.Mascota;
 import org.springframework.stereotype.Service;
 
@@ -12,20 +12,16 @@ import java.util.List;
 @Service
 public class MascotaService {
 
-    private final MascotaDao mascotaDao;
-    private final DuenoDao duenoDao;
+    private final MascotaRepository mascotaRepository;
+    private final DuenoRepository duenoRepository;
 
-    public MascotaService(MascotaDao mascotaDao, DuenoDao duenoDao) {
-        this.mascotaDao = mascotaDao;
-        this.duenoDao = duenoDao;
+    public MascotaService(MascotaRepository mascotaRepository, DuenoRepository duenoRepository) {
+        this.mascotaRepository = mascotaRepository;
+        this.duenoRepository = duenoRepository;
     }
 
     public boolean guardar(Mascota mascota) {
-        if (mascota == null) {
-            return false;
-        }
-
-        if (mascota.getNombre() == null || mascota.getNombre().trim().isEmpty()) {
+        if (mascota == null || mascota.getNombre() == null || mascota.getNombre().trim().isEmpty()) {
             return false;
         }
 
@@ -33,41 +29,38 @@ public class MascotaService {
             return false;
         }
 
-        if (mascota.getIdDueno() <= 0) {
+        if (mascota.getIdDueno() == null || mascota.getIdDueno() <= 0) {
             return false;
         }
 
-        if (duenoDao.buscarPorId(mascota.getIdDueno()) == null) {
+        if (!duenoRepository.existsById(mascota.getIdDueno())) {
             return false;
         }
 
-        return mascotaDao.guardar(mascota);
+        mascotaRepository.save(mascota);
+        return true;
     }
 
     public List<Mascota> buscarTodos() {
-        return mascotaDao.buscarTodos();
+        return mascotaRepository.findAll();
     }
 
     public Mascota buscarPorId(int id) {
         if (id <= 0) {
             return null;
         }
-        return mascotaDao.buscarPorId((long) id);
+        return mascotaRepository.findById((long) id).orElse(null);
     }
 
     public List<Mascota> buscarPorDueno(int idDueno) {
         if (idDueno <= 0) {
             return List.of();
         }
-        return mascotaDao.buscarPorDueno(idDueno);
+        return mascotaRepository.findByDuenoId((long) idDueno);
     }
 
     public boolean actualizar(int id, Mascota mascota) {
-        if (id <= 0 || mascota == null) {
-            return false;
-        }
-
-        if (mascota.getNombre() == null || mascota.getNombre().trim().isEmpty()) {
+        if (id <= 0 || mascota == null || mascota.getNombre() == null || mascota.getNombre().trim().isEmpty()) {
             return false;
         }
 
@@ -75,22 +68,33 @@ public class MascotaService {
             return false;
         }
 
-        if (mascota.getIdDueno() <= 0) {
+        if (mascota.getIdDueno() == null || mascota.getIdDueno() <= 0) {
             return false;
         }
 
-        if (duenoDao.buscarPorId(mascota.getIdDueno()) == null) {
+        if (!mascotaRepository.existsById((long) id)) {
+            return false;
+        }
+
+        if (!duenoRepository.existsById(mascota.getIdDueno())) {
             return false;
         }
 
         mascota.setId((long) id);
-        return mascotaDao.actualizar(mascota);
+        mascotaRepository.save(mascota);
+        return true;
     }
 
     public boolean eliminar(int id) {
         if (id <= 0) {
             return false;
         }
-        return mascotaDao.eliminar(id);
+
+        if (!mascotaRepository.existsById((long) id)) {
+            return false;
+        }
+
+        mascotaRepository.deleteById((long) id);
+        return true;
     }
 }

@@ -1,15 +1,27 @@
 package com.veterinaria.app.model;
 
+import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
+@Entity
+@Table(name = "duenos")
 public class Dueno {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(name = "nombre")
     private String nombreCompleto;
+
+    @Column(name = "documento_identidad")
     private String documentoIdentidad;
+
     private String telefono;
     private String email;
     private String direccion;
+
+    @Column(name = "fecha_registro")
     private LocalDateTime fechaRegistro;
 
     // Constructores

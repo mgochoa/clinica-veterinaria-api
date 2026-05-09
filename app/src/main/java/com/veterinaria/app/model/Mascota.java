@@ -1,19 +1,34 @@
 package com.veterinaria.app.model;
 
+import jakarta.persistence.*;
 import java.time.LocalDate;
 
+@Entity
+@Table(name = "mascotas")
 public class Mascota {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private String nombre;
     private String especie;
     private String raza;
     private Integer edad;
+
+    @Column(name = "fecha_nacimiento")
     private LocalDate fechaNacimiento;
+
+    @Enumerated(EnumType.STRING)
     private Sexo sexo;
+
     private String color;
     private Double peso;
-    private Long dueñoId;  // ID del dueño en lugar de relación JPA
+
+    @Column(name = "dueno_id")
+    private Long duenoId;
+
+    @Column(name = "fecha_registro")
     private LocalDate fechaRegistro;
 
     // Enumeración para el sexo
@@ -27,7 +42,7 @@ public class Mascota {
     }
 
     public Mascota(String nombre, String especie, String raza, LocalDate fechaNacimiento,
-                   Sexo sexo, String color, Double peso, Long dueñoId) {
+                   Sexo sexo, String color, Double peso, Long duenoId) {
         this();
         this.nombre = nombre;
         this.especie = especie;
@@ -36,7 +51,7 @@ public class Mascota {
         this.sexo = sexo;
         this.color = color;
         this.peso = peso;
-        this.dueñoId = dueñoId;
+        this.duenoId = duenoId;
     }
 
     // Getters y Setters
@@ -112,20 +127,20 @@ public class Mascota {
         this.peso = peso;
     }
 
-    public Long getDueñoId() {
-        return dueñoId;
+    public Long getDuenoId() {
+        return duenoId;
     }
 
-    public void setDueñoId(Long dueñoId) {
-        this.dueñoId = dueñoId;
+    public void setDuenoId(Long duenoId) {
+        this.duenoId = duenoId;
     }
 
     public Long getIdDueno() {
-        return dueñoId;
+        return duenoId;
     }
 
     public void setIdDueno(Long idDueno) {
-        this.dueñoId = idDueno;
+        this.duenoId = idDueno;
     }
 
     public LocalDate getFechaRegistro() {
@@ -147,7 +162,7 @@ public class Mascota {
                 ", sexo=" + sexo +
                 ", color='" + color + '\'' +
                 ", peso=" + peso +
-                ", dueñoId=" + dueñoId +
+                ", duenoId=" + duenoId +
                 ", fechaRegistro=" + fechaRegistro +
                 '}';
     }

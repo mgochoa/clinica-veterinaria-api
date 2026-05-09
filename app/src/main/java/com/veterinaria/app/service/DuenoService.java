@@ -1,7 +1,7 @@
 package com.veterinaria.app.service;
 
 
-import com.veterinaria.app.dao.DuenoDao;
+import com.veterinaria.app.dao.DuenoRepository;
 import com.veterinaria.app.model.Dueno;
 import org.springframework.stereotype.Service;
 
@@ -10,10 +10,10 @@ import java.util.List;
 @Service
 public class DuenoService {
 
-    private final DuenoDao duenoDao;
+    private final DuenoRepository duenoRepository;
 
-    public DuenoService(DuenoDao duenoDao) {
-        this.duenoDao = duenoDao;
+    public DuenoService(DuenoRepository duenoRepository) {
+        this.duenoRepository = duenoRepository;
     }
 
     public boolean guardar(Dueno dueno) {
@@ -31,26 +31,41 @@ public class DuenoService {
             return false;
         }
 
-        return duenoDao.guardar(dueno);
+        duenoRepository.save(dueno);
+        return true;
     }
 
     public List<Dueno> buscarTodos() {
-        return duenoDao.buscarTodos();
+        return duenoRepository.findAll();
     }
 
     public Dueno buscarPorId(int id) {
-        return duenoDao.buscarPorId((long) id);
+        if (id <= 0) {
+            return null;
+        }
+        return duenoRepository.findById((long) id).orElse(null);
     }
 
     public boolean actualizar(int id, Dueno dueno) {
-        if (id <= 0) {
+        if (id <= 0 || dueno == null) {
             return false;
         }
+
+        if (!duenoRepository.existsById((long) id)) {
+            return false;
+        }
+
         dueno.setId((long) id);
-        return duenoDao.actualizar(dueno);
+        duenoRepository.save(dueno);
+        return true;
     }
 
     public boolean eliminar(int id) {
-        return duenoDao.eliminar(id);
+        if (id <= 0 || !duenoRepository.existsById((long) id)) {
+            return false;
+        }
+
+        duenoRepository.deleteById((long) id);
+        return true;
     }
 }

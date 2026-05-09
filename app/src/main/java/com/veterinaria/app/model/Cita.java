@@ -1,17 +1,32 @@
 package com.veterinaria.app.model;
 
+import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
+@Entity
+@Table(name = "citas")
 public class Cita {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(name = "fecha_hora")
     private LocalDateTime fechaHora;
+
     private String motivo;
+
+    @Enumerated(EnumType.STRING)
     private Estado estado;
+
     private String notas;
-    private Long mascotaId;  // ID de la mascota en lugar de relación JPA
+
+    @Column(name = "mascota_id")
+    private Long mascotaId;
+
+    @Column(name = "fecha_creacion")
     private LocalDateTime fechaCreacion;
-    
+
     // Enumeración para el estado de la cita
     public enum Estado {
         PROGRAMADA, EN_PROCESO, COMPLETADA, CANCELADA

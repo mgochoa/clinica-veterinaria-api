@@ -1,8 +1,8 @@
 package com.veterinaria.app.service;
 
 
-import com.veterinaria.app.dao.CitaDao;
-import com.veterinaria.app.dao.MascotaDao;
+import com.veterinaria.app.dao.CitaRepository;
+import com.veterinaria.app.dao.MascotaRepository;
 import com.veterinaria.app.model.Cita;
 import org.springframework.stereotype.Service;
 
@@ -12,78 +12,74 @@ import java.util.List;
 @Service
 public class CitaService {
 
-    private final CitaDao citaDao;
-    private final MascotaDao mascotaDao;
+    private final CitaRepository citaRepository;
+    private final MascotaRepository mascotaRepository;
 
-    public CitaService(CitaDao citaDao, MascotaDao mascotaDao) {
-        this.citaDao = citaDao;
-        this.mascotaDao = mascotaDao;
+    public CitaService(CitaRepository citaRepository, MascotaRepository mascotaRepository) {
+        this.citaRepository = citaRepository;
+        this.mascotaRepository = mascotaRepository;
     }
 
     public boolean guardar(Cita cita) {
-        if (cita == null) {
+        if (cita == null || cita.getFechaHora() == null || cita.getFechaHora().isBefore(LocalDateTime.now())) {
             return false;
         }
 
-        if (cita.getFechaHora() == null) {
+        if (cita.getMascotaId() == null || cita.getMascotaId() <= 0) {
             return false;
         }
 
-        if (cita.getFechaHora().isBefore(LocalDateTime.now())) {
+        if (!mascotaRepository.existsById(cita.getMascotaId())) {
             return false;
         }
 
-        if (cita.getIdMascota() <= 0) {
-            return false;
-        }
-
-        if (mascotaDao.buscarPorId(cita.getIdMascota()) == null) {
-            return false;
-        }
-
-        return citaDao.guardar(cita);
+        citaRepository.save(cita);
+        return true;
     }
 
     public List<Cita> buscarTodos() {
-        return citaDao.buscarTodos();
+        return citaRepository.findAll();
     }
 
     public Cita buscarPorId(int id) {
         if (id <= 0) {
             return null;
         }
-        return citaDao.buscarPorId(id);
+        return citaRepository.findById((long) id).orElse(null);
     }
 
     public boolean actualizar(int id, Cita cita) {
-        if (id <= 0 || cita == null) {
+        if (id <= 0 || cita == null || cita.getFechaHora() == null || cita.getFechaHora().isBefore(LocalDateTime.now())) {
             return false;
         }
 
-        if (cita.getFechaHora() == null) {
+        if (cita.getMascotaId() == null || cita.getMascotaId() <= 0) {
             return false;
         }
 
-        if (cita.getFechaHora().isBefore(LocalDateTime.now())) {
+        if (!citaRepository.existsById((long) id)) {
             return false;
         }
 
-        if (cita.getIdMascota() <= 0) {
-            return false;
-        }
-
-        if (mascotaDao.buscarPorId(cita.getIdMascota()) == null) {
+        if (!mascotaRepository.existsById(cita.getMascotaId())) {
             return false;
         }
 
         cita.setId((long) id);
-        return citaDao.actualizar(cita);
+        citaRepository.save(cita);
+        return true;
     }
 
     public boolean eliminar(int id) {
         if (id <= 0) {
             return false;
         }
-        return citaDao.eliminar(id);
+
+        if (!citaRepository.existsById((long) id)) {
+            return false;
+        }
+
+        citaRepository.deleteById((long) id);
+        return true;
     }
 }
